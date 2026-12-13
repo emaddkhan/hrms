@@ -1,0 +1,61 @@
+const mongoose =require("mongoose")
+
+const userSchema=mongoose.Schema({
+    profileImage:{
+        type:Buffer,
+        required:true
+    },
+    imageType:{
+        type:String,
+        required:true
+    },
+    fullname:{
+        type:String,
+        required:true,
+        trim:true,
+    },
+    email:{
+        type:String,
+        required:true,
+        unique:true,
+        trim:true
+    },
+    password:{
+        type:String,
+        required:true,
+    },
+    address:{
+        type:String,
+        required:true,
+    },
+    phone:{
+        type:String,
+        required:true,
+    },
+    leaves:{
+        totalLeaves:[{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"leave"
+        }],
+        approvedLeaves:[{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"leave"
+        }],
+        rejectedLeaves:[{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"leave"
+        }],
+        pendingLeaves:[{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"leave"
+        }],
+    },
+    role:{
+        enum:["employee","hr","admin"],
+        default:"employee",
+        type:String,
+    }
+},{timestamps:true
+})
+
+module.exports=mongoose.model("user",userSchema)
